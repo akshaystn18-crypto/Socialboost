@@ -354,6 +354,9 @@ document.querySelectorAll(".menu-card").forEach(card => {
     document.getElementById("viewTitle").textContent = item[0];
     document.getElementById("viewDescription").textContent = item[1];
 
+    document.getElementById("profileForm").style.display =
+  card.dataset.view === "profile" ? "block" : "none";
+
     document.getElementById("menuGrid").style.display = "none";
     document.getElementById("contentView").style.display = "block";
   });
@@ -365,6 +368,51 @@ document.getElementById("backButton").addEventListener("click", () => {
 });
 
 document.getElementById("logoutButton").addEventListener("click", () => {
+  
+document.getElementById("submitProfile").addEventListener("click", async () => {
+  const username = sessionStorage.getItem("socialboost_username");
+  const instagram_url = document.getElementById("profileUrl").value.trim();
+  const profileMessage = document.getElementById("profileMessage");
+  const submitButton = document.getElementById("submitProfile");
+
+  if (!instagram_url) {
+    profileMessage.textContent = "Please enter your Instagram profile link.";
+    return;
+  }
+
+  submitButton.disabled = true;
+  profileMessage.textContent = "Submitting...";
+
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/functions/v1/Socialboost-promotion`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_PUBLISHABLE_KEY
+        },
+        body: JSON.stringify({ username, instagram_url })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "Submission failed");
+    }
+
+    profileMessage.textContent = "Success! Your profile has been submitted.";
+    document.getElementById("profileUrl").value = "";
+
+  } catch (error) {
+    profileMessage.textContent = "Error: " + error.message;
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+
+  
   sessionStorage.removeItem("socialboost_username");
 
   document.getElementById("dashboard").style.display = "none";
