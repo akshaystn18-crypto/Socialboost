@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>SocialBoost — Grow Together</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c31;--panel2:#1b2640;--text:#f5f7ff;--muted:#aab4cc;--pink:#ff5b9a;--purple:#9b7bff;--line:#2a3653}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#29204b 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:22px}.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 26px}.brand{font-size:23px;font-weight:850;letter-spacing:-.7px}.brand span{color:var(--pink)}.pill{border:1px solid var(--line);border-radius:99px;padding:9px 13px;color:var(--muted);font-size:13px}
+.hero{padding:54px 0 38px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}.eyebrow{color:#ff9bc1;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.02;letter-spacing:-2.5px;margin:15px 0}.hero h1 span{background:linear-gradient(90deg,var(--pink),#b49aff);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:17px;line-height:1.7;color:var(--muted);max-width:590px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:750;font-size:14px;cursor:pointer}.primary{background:linear-gradient(100deg,var(--pink),var(--purple));color:white}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.visual{background:linear-gradient(145deg,#242046,#18243d);border:1px solid #3a4165;border-radius:25px;padding:25px;min-height:260px;box-shadow:0 22px 60px #0005}.orbit{height:210px;display:grid;place-items:center;position:relative}.circle{width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));display:grid;place-items:center;font-size:48px;box-shadow:0 0 65px #a16fff66}.bubble{position:absolute;background:#fff;color:#1b2032;border-radius:14px;padding:10px 13px;font-size:13px;font-weight:800;box-shadow:0 8px 25px #0004}.b1{top:10px;left:0}.b2{right:0;top:45px}.b3{bottom:5px;left:25%}
+.section-title{text-align:center;margin:28px 0 20px;font-size:27px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px}.ico{font-size:27px}.card h3{margin:12px 0 7px}.card p{color:var(--muted);line-height:1.55;font-size:14px;margin:0}
+.note{margin:28px 0;background:#171f35;border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--muted);font-size:13px;line-height:1.6}.note strong{color:var(--text)}footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:700px){.wrap{padding:17px}.hero{grid-template-columns:1fr;padding:35px 0 25px}.visual{min-height:230px}.cards{grid-template-columns:1fr}.hero h1{letter-spacing:-1.5px}.lead{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav"><div class="brand">Social<span>Boost</span> ❤️</div><div class="pill">Free Creator Community</div></nav>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Small creators. Stronger together.</div>
+        <h1>Grow Together<span>.</span></h1>
+        <p class="lead">A community where small Instagram creators can discover each other, share content, give genuine feedback and support one another's growth.</p>
+        <div class="actions">
+          <button class="btn primary" onclick="alert('Creator registration will be added in the next development step.')">Join the Community</button>
+          <button class="btn secondary" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">How it works</button>
+        </div>
+      </div>
+      <div class="visual"><div class="orbit"><div class="bubble b1">🤝 Support creators</div><div class="bubble b2">✨ Discover content</div><div class="bubble b3">💬 Share feedback</div><div class="circle">❤️</div></div></div>
+    </section>
+    <h2 class="section-title" id="how">Creators grow better together</h2>
+    <section class="cards">
+      <article class="card"><div class="ico">🔎</div><h3>Discover</h3><p>Find new and emerging creators and explore their Instagram profiles, posts and reels.</p></article>
+      <article class="card"><div class="ico">💜</div><h3>Support</h3><p>Choose freely to like content you genuinely enjoy and share useful, honest feedback.</p></article>
+      <article class="card"><div class="ico">⭐</div><h3>Virtual Credits</h3><p>Earn non-cash community points for eligible participation and use them for on-platform creator discovery features.</p></article>
+    </section>
+    <div class="note"><strong>Our community promise:</strong> SocialBoost is free. Credits have no cash value and cannot be withdrawn or transferred. Likes and follows are always voluntary; credits are not awarded for likes, follows or simply opening links. We want real discovery, honest feedback and a supportive creator community.</div>
+  </main>
+  <footer>© 2026 SocialBoost · Small Creators Supporting Small Creators</footer>
+</div>
+</body>
+</html>
