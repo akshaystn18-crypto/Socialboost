@@ -25,7 +25,7 @@ input:focus{border-color:#c084fc}
 button{border:0;border-radius:11px;padding:13px 16px;color:#fff;font-weight:700;cursor:pointer;background:linear-gradient(90deg,var(--purple),var(--pink))}
 button:disabled{opacity:.6;cursor:wait}
 .primary{width:100%;margin-top:14px}.message{min-height:22px;margin-top:12px;color:#fbbf24;font-size:14px;line-height:1.45}
-.dashboard{display:none}
+.{display:none}
 .dash-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:8px 0 20px}
 .welcome h2{font-size:26px;margin:0 0 5px}.welcome p{margin:0;color:var(--muted);font-size:14px}
 .logout{background:#252e49;border:1px solid #465170;padding:10px 14px}
@@ -73,11 +73,11 @@ footer{text-align:center;color:#8993ad;font-size:12px;margin-top:30px;line-heigh
   <div class="message" id="message" role="status"></div>
 </section>
 
-<section class="dashboard" id="dashboard">
+<section class="" id="">
   <div class="dash-top">
     <div class="welcome">
       <h2>Welcome, <span id="displayUsername"></span> 👋</h2>
-      <p>Your creator dashboard</p>
+      <p>Your creator </p>
     </div>
     <button class="logout" id="logoutButton" type="button">Log out</button>
   </div>
@@ -96,14 +96,14 @@ footer{text-align:center;color:#8993ad;font-size:12px;margin-top:30px;line-heigh
     <button class="menu-card" data-view="promotions"><span class="ico">📣</span><b>View Promotions</b><span>See your submitted promotions</span></button>
     <button class="menu-card" data-view="wallet"><span class="ico">👛</span><b>Credit Wallet</b><span>Balance and points transactions</span></button>
     <button class="menu-card" data-view="history"><span class="ico">🕘</span><b>My History</b><span>Your recent account activity</span></button>
-    <button class="menu-card" data-view="account"><span class="ico">📊</span><b>My Dashboard</b><span>Account overview</span></button>
+    <button class="menu-card" data-view="account"><span class="ico">📊</span><b>My </b><span>Account overview</span></button>
   </div>
 
   <section class="content-view" id="contentView" aria-live="polite">
     <h2 id="viewTitle">Feature</h2>
     <p id="viewDescription"></p>
     <p><strong>Coming in the next development step.</strong> This menu is ready; its database workflow will be connected before it is used.</p>
-    <button class="back" type="button" id="backButton">← Back to Dashboard</button>
+    <button class="back" type="button" id="backButton">← Back to </button>
   </section>
 
   <h3 class="section-title">Community principles</h3>
@@ -148,7 +148,7 @@ form.addEventListener("submit", async (event) => {
     document.getElementById("points").textContent = result.points;
     document.getElementById("loginPanel").style.display = "none";
     document.getElementById("hero").style.display = "none";
-    document.getElementById("dashboard").style.display = "block";
+    document.getElementById("").style.display = "block";
     sessionStorage.setItem("socialboost_username", result.username);
   } catch (error) {
     message.textContent = "Login failed: " + error.message;
