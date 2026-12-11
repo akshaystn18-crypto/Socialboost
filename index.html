@@ -1,141 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SocialBoost — Grow Together</title>
-  <style>
-    :root { color-scheme: dark; --bg:#0b1020; --panel:#151c33; --muted:#aab3ca; --pink:#ec4899; --purple:#8b5cf6; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; font-family:Arial, sans-serif; color:#fff; background:radial-gradient(circle at top right,#30205b 0,#0b1020 48%); }
-    .wrap { width:min(960px,92%); margin:auto; padding:28px 0 56px; }
-    header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 0 42px; }
-    .brand { font-size:25px; font-weight:800; letter-spacing:.3px; }
-    .brand span { color:#f472b6; }
-    .tag { color:#c4b5fd; font-size:13px; }
-    .hero { text-align:center; padding:22px 0 30px; }
-    h1 { font-size:clamp(34px,6vw,56px); margin:8px 0 12px; }
-    h1 span { background:linear-gradient(90deg,#c084fc,#f472b6); -webkit-background-clip:text; color:transparent; }
-    .intro { color:var(--muted); max-width:620px; line-height:1.6; margin:0 auto; }
-    .panel { max-width:480px; margin:26px auto; padding:28px; border:1px solid #343b59; border-radius:20px; background:rgba(21,28,51,.92); box-shadow:0 18px 55px #0005; }
-    h2 { margin:0 0 8px; font-size:23px; }
-    .hint { color:var(--muted); font-size:14px; line-height:1.5; margin:0 0 20px; }
-    label { display:block; font-size:13px; color:#dbe2f5; margin:0 0 8px; }
-    input { width:100%; padding:14px 15px; border-radius:11px; border:1px solid #48516f; background:#0d1429; color:#fff; font-size:16px; outline:none; }
-    input:focus { border-color:#c084fc; }
-    button { width:100%; margin-top:14px; border:0; border-radius:11px; padding:14px; color:#fff; font-weight:700; font-size:16px; cursor:pointer; background:linear-gradient(90deg,var(--purple),var(--pink)); }
-    button:disabled { opacity:.6; cursor:wait; }
-    .message { min-height:22px; margin-top:14px; color:#fbbf24; font-size:14px; line-height:1.45; }
-    .dashboard { display:none; }
-    .balance { margin:20px 0; padding:20px; border-radius:14px; background:#0d1429; border:1px solid #343b59; }
-    .balance small { color:var(--muted); }
-    .points { font-size:38px; font-weight:800; margin-top:6px; color:#f9a8d4; }
-    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:26px; }
-    .feature { padding:18px; border:1px solid #343b59; border-radius:15px; background:#151c33bb; }
-    .feature b { display:block; margin-bottom:7px; }
-    .feature p { color:var(--muted); font-size:13px; line-height:1.5; margin:0; }
-    footer { text-align:center; color:#8993ad; font-size:12px; margin-top:34px; line-height:1.6; }
-    @media(max-width:650px) { header { padding-bottom:22px; } .features { grid-template-columns:1fr; } .panel { padding:22px; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialBoost — Grow Together</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151c33;--panel2:#10182d;--muted:#aab3ca;--pink:#ec4899;--purple:#8b5cf6;--line:#303a59}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Arial,sans-serif;color:#fff;background:radial-gradient(circle at 85% 0,#30205b 0,transparent 38%),var(--bg)}
+button,input{font:inherit}
+.wrap{width:min(1100px,94%);margin:auto;padding:22px 0 45px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0 28px}
+.brand{font-size:25px;font-weight:800}.brand span{color:#f472b6}
+.tag{color:#c4b5fd;font-size:12px;letter-spacing:.7px}
+.hero{text-align:center;padding:12px 0 25px}
+h1{font-size:clamp(34px,6vw,52px);margin:8px 0 10px}
+h1 span{background:linear-gradient(90deg,#c084fc,#f472b6);-webkit-background-clip:text;color:transparent}
+.intro{color:var(--muted);max-width:650px;line-height:1.6;margin:0 auto}
+.panel{max-width:480px;margin:20px auto;padding:27px;border:1px solid var(--line);border-radius:19px;background:rgba(21,28,51,.94);box-shadow:0 18px 55px #0005}
+h2{margin:0 0 8px;font-size:23px}.hint{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 18px}
+label{display:block;font-size:13px;color:#dbe2f5;margin:0 0 8px}
+input{width:100%;padding:14px;border-radius:11px;border:1px solid #48516f;background:#0d1429;color:#fff;outline:none}
+input:focus{border-color:#c084fc}
+button{border:0;border-radius:11px;padding:13px 16px;color:#fff;font-weight:700;cursor:pointer;background:linear-gradient(90deg,var(--purple),var(--pink))}
+button:disabled{opacity:.6;cursor:wait}
+.primary{width:100%;margin-top:14px}.message{min-height:22px;margin-top:12px;color:#fbbf24;font-size:14px;line-height:1.45}
+.dashboard{display:none}
+.dash-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:8px 0 20px}
+.welcome h2{font-size:26px;margin:0 0 5px}.welcome p{margin:0;color:var(--muted);font-size:14px}
+.logout{background:#252e49;border:1px solid #465170;padding:10px 14px}
+.balance-card{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:22px;border-radius:17px;background:linear-gradient(115deg,#5632a0,#a13b83);margin-bottom:20px}
+.balance-card small{display:block;color:#f4d9f0;font-size:13px}.points{font-size:38px;font-weight:800;margin-top:5px}.balance-icon{font-size:38px}
+.section-title{font-size:18px;margin:24px 0 13px}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.menu-card{min-height:145px;text-align:left;padding:18px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#18213b,#11182b);cursor:pointer;transition:.15s}
+.menu-card:hover{border-color:#a78bfa;transform:translateY(-2px)}
+.menu-card .ico{font-size:25px;display:block;margin-bottom:12px}
+.menu-card b{display:block;font-size:15px;margin-bottom:6px}
+.menu-card span:last-child{display:block;color:var(--muted);font-size:12px;line-height:1.4;font-weight:400}
+.activity{padding:18px;border:1px solid var(--line);border-radius:15px;background:#11182b;color:var(--muted);font-size:14px;line-height:1.6}
+.content-view{display:none;margin-top:18px;padding:22px;border:1px solid var(--line);border-radius:16px;background:#151c33}
+.content-view p{color:var(--muted);line-height:1.6}
+.back{background:#29324d;margin-top:8px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:24px}
+.info{padding:17px;border:1px solid var(--line);border-radius:14px;background:#151c33}
+.info b{display:block;margin-bottom:7px}.info p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+footer{text-align:center;color:#8993ad;font-size:12px;margin-top:30px;line-height:1.6}
+@media(max-width:700px){.menu-grid{grid-template-columns:repeat(2,1fr)}.info-grid{grid-template-columns:1fr}.tag{display:none}}
+@media(max-width:430px){.menu-grid{grid-template-columns:1fr 1fr;gap:9px}.menu-card{padding:14px;min-height:135px}.balance-card{padding:18px}.points{font-size:32px}}
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <div class="brand">Social<span>Boost</span></div>
-      <div class="tag">SMALL CREATORS · GROW TOGETHER</div>
-    </header>
+<main class="wrap">
+<header>
+  <div class="brand">Social<span>Boost</span></div>
+  <div class="tag">SMALL CREATORS · GROW TOGETHER</div>
+</header>
 
-    <section class="hero">
-      <h1>Grow <span>Together</span></h1>
-      <p class="intro">Discover creators, share your Instagram content and build a supportive creator community. Join free and get started with your Instagram username.</p>
-    </section>
+<section class="hero" id="hero">
+  <h1>Grow <span>Together</span></h1>
+  <p class="intro">A free community for small creators to discover one another and support content they genuinely enjoy.</p>
+</section>
 
-    <section class="panel" id="loginPanel">
-      <h2>Welcome to SocialBoost</h2>
-      <p class="hint">Enter your Instagram username to open your demo account. You can type it with or without @.</p>
-      <form id="loginForm">
-        <label for="username">Instagram username</label>
-        <input id="username" name="username" placeholder="@yourusername" maxlength="31" autocomplete="username" required>
-        <button id="loginButton" type="submit">Continue</button>
-      </form>
-      <div class="message" id="message" role="status"></div>
-    </section>
+<section class="panel" id="loginPanel">
+  <h2>Welcome to SocialBoost</h2>
+  <p class="hint">Enter your Instagram username to open your demo account. Type it with or without @.</p>
+  <form id="loginForm">
+    <label for="username">Instagram username</label>
+    <input id="username" name="username" placeholder="@yourusername" maxlength="31" autocomplete="username" required>
+    <button class="primary" id="loginButton" type="submit">Continue</button>
+  </form>
+  <div class="message" id="message" role="status"></div>
+</section>
 
-    <section class="panel dashboard" id="dashboard">
-      <h2>Welcome, <span id="displayUsername"></span>!</h2>
-      <p class="hint">Your SocialBoost demo dashboard</p>
-      <div class="balance">
-        <small>Your virtual points balance</small>
-        <div class="points" id="points">0</div>
-      </div>
-      <p class="hint">Your account details were loaded from SocialBoost. Promotion and history features will be added in the next steps.</p>
-      <button type="button" id="logoutButton">Log out</button>
-    </section>
+<section class="dashboard" id="dashboard">
+  <div class="dash-top">
+    <div class="welcome">
+      <h2>Welcome, <span id="displayUsername"></span> 👋</h2>
+      <p>Your creator dashboard</p>
+    </div>
+    <button class="logout" id="logoutButton" type="button">Log out</button>
+  </div>
 
-    <section class="features">
-      <div class="feature"><b>Discover</b><p>Find other creators and explore their public Instagram content.</p></div>
-      <div class="feature"><b>Support</b><p>Support content you genuinely like. Likes and follows remain voluntary.</p></div>
-      <div class="feature"><b>Virtual Points</b><p>Points are for use inside SocialBoost only. They have no cash value and cannot be withdrawn or transferred.</p></div>
-    </section>
+  <div class="balance-card">
+    <div><small>YOUR VIRTUAL CREDIT BALANCE</small><div class="points" id="points">0</div><small>Points available in SocialBoost</small></div>
+    <div class="balance-icon">💎</div>
+  </div>
 
-    <footer>SocialBoost is a free community project. Username-only access does not verify Instagram account ownership. Do not store valuable or private information in this demo.</footer>
-  </main>
+  <h3 class="section-title">Explore SocialBoost</h3>
+  <div class="menu-grid" id="menuGrid">
+    <button class="menu-card" data-view="earn"><span class="ico">🎁</span><b>Earn Credits</b><span>Community activities and feedback</span></button>
+    <button class="menu-card" data-view="profile"><span class="ico">👤</span><b>Boost Profile</b><span>Share your Instagram profile</span></button>
+    <button class="menu-card" data-view="post"><span class="ico">🖼️</span><b>Boost Post</b><span>Share an Instagram post</span></button>
+    <button class="menu-card" data-view="reel"><span class="ico">🎬</span><b>Boost Reel</b><span>Share an Instagram reel</span></button>
+    <button class="menu-card" data-view="promotions"><span class="ico">📣</span><b>View Promotions</b><span>See your submitted promotions</span></button>
+    <button class="menu-card" data-view="wallet"><span class="ico">👛</span><b>Credit Wallet</b><span>Balance and points transactions</span></button>
+    <button class="menu-card" data-view="history"><span class="ico">🕘</span><b>My History</b><span>Your recent account activity</span></button>
+    <button class="menu-card" data-view="account"><span class="ico">📊</span><b>My Dashboard</b><span>Account overview</span></button>
+  </div>
 
-  <script>
-    const SUPABASE_URL = "https://jwiwwfcfgolwzgkbwbpr.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_A1jLutEGrgpZCoHlpOyGYg_tSMotyBq";
-    const LOGIN_FUNCTION_URL = `${SUPABASE_URL}/functions/v1/Socialboost-login`;
+  <section class="content-view" id="contentView" aria-live="polite">
+    <h2 id="viewTitle">Feature</h2>
+    <p id="viewDescription"></p>
+    <p><strong>Coming in the next development step.</strong> This menu is ready; its database workflow will be connected before it is used.</p>
+    <button class="back" type="button" id="backButton">← Back to Dashboard</button>
+  </section>
 
-    const form = document.getElementById("loginForm");
-    const button = document.getElementById("loginButton");
-    const message = document.getElementById("message");
+  <h3 class="section-title">Community principles</h3>
+  <div class="info-grid">
+    <div class="info"><b>🤝 Genuine support</b><p>Support content because you like it. Likes and follows are always voluntary.</p></div>
+    <div class="info"><b>🎯 Virtual points only</b><p>Points have no cash value, cannot be withdrawn and cannot be transferred.</p></div>
+    <div class="info"><b>🌱 Grow together</b><p>Discover creators and build a positive community without fake engagement.</p></div>
+  </div>
+</section>
 
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const username = document.getElementById("username").value.trim().replace(/^@/, "").toLowerCase();
-      if (!/^[a-z0-9._]{1,30}$/.test(username)) {
-        message.textContent = "Please enter a valid Instagram username.";
-        return;
-      }
+<footer>SocialBoost is a free community project. Username-only access does not verify Instagram account ownership. Do not store private or valuable information in this demo.</footer>
+</main>
 
-      button.disabled = true;
-      button.textContent = "Connecting...";
-      message.textContent = "";
+<script>
+const SUPABASE_URL = "https://jwiwwfcfgolwzgkbwbpr.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_A1jLutEGrgpZCoHlpOyGYg_tSMotyBq";
+const LOGIN_FUNCTION_URL = `${SUPABASE_URL}/functions/v1/Socialboost-login`;
 
-      try {
-        const response = await fetch(LOGIN_FUNCTION_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "apikey": SUPABASE_PUBLISHABLE_KEY
-          },
-          body: JSON.stringify({ username })
-        });
-        const result = await response.json();
-        if (!response.ok || !result.success) {
-          throw new Error(result.error || `Request failed (${response.status})`);
-        }
+const form = document.getElementById("loginForm");
+const loginButton = document.getElementById("loginButton");
+const message = document.getElementById("message");
 
-        document.getElementById("displayUsername").textContent = "@" + result.username;
-        document.getElementById("points").textContent = result.points;
-        document.getElementById("loginPanel").style.display = "none";
-        document.getElementById("dashboard").style.display = "block";
-        sessionStorage.setItem("socialboost_username", result.username);
-      } catch (error) {
-        message.textContent = "Login failed: " + error.message;
-      } finally {
-        button.disabled = false;
-        button.textContent = "Continue";
-      }
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const username = document.getElementById("username").value.trim().replace(/^@/, "").toLowerCase();
+  if (!/^[a-z0-9._]{1,30}$/.test(username)) {
+    message.textContent = "Please enter a valid Instagram username.";
+    return;
+  }
+  loginButton.disabled = true;
+  loginButton.textContent = "Connecting...";
+  message.textContent = "";
+  try {
+    const response = await fetch(LOGIN_FUNCTION_URL, {
+      method: "POST",
+      headers: {"Content-Type":"application/json", "apikey":SUPABASE_PUBLISHABLE_KEY},
+      body: JSON.stringify({username})
     });
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.error || `Request failed (${response.status})`);
+    document.getElementById("displayUsername").textContent = "@" + result.username;
+    document.getElementById("points").textContent = result.points;
+    document.getElementById("loginPanel").style.display = "none";
+    document.getElementById("hero").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+    sessionStorage.setItem("socialboost_username", result.username);
+  } catch (error) {
+    message.textContent = "Login failed: " + error.message;
+  } finally {
+    loginButton.disabled = false;
+    loginButton.textContent = "Continue";
+  }
+});
 
-    document.getElementById("logoutButton").addEventListener("click", () => {
-      sessionStorage.removeItem("socialboost_username");
-      document.getElementById("dashboard").style.display = "none";
-      document.getElementById("loginPanel").style.display = "block";
-      document.getElementById("username").value = "";
-      message.textContent = "";
-    });
-  </script>
+const views = {
+  earn: ["Earn Credits", "Earn credits through genuine community participation and useful feedback. No credits are awarded for simply opening links, likes or follows."],
+  profile: ["Boost Profile", "Submit your own Instagram profile link for community discovery. Profile ownership checks will be added in a later step."],
+  post: ["Boost Post", "Submit a valid Instagram post link. The platform will not claim it can verify post ownership from the URL alone."],
+  reel: ["Boost Reel", "Submit a valid Instagram reel link. The platform will not claim it can verify reel ownership from the URL alone."],
+  promotions: ["View Promotions", "Your submitted profile, post and reel promotions will appear here."],
+  wallet: ["Credit Wallet", "Your virtual points balance and transaction details will appear here."],
+  history: ["My History", "Your account activity and promotion history will appear here."],
+  account: ["My Dashboard", "Your SocialBoost account overview and activity summary will appear here."]
+};
+document.querySelectorAll(".menu-card").forEach(card => {
+  card.addEventListener("click", () => {
+    const item = views[card.dataset.view];
+    document.getElementById("viewTitle").textContent = item[0];
+    document.getElementById("viewDescription").textContent = item[1];
+    document.getElementById("menuGrid").style.display = "none";
+    document.getElementById("contentView").style.display = "block";
+  });
+});
+document.getElementById("backButton").addEventListener("click", () => {
+  document.getElementById("contentView").style.display = "none";
+  document.getElementById("menuGrid").style.display = "grid";
+});
+document.getElementById("logoutButton").addEventListener("click", () => {
+  sessionStorage.removeItem("socialboost_username");
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("hero").style.display = "block";
+  document.getElementById("loginPanel").style.display = "block";
+  document.getElementById("username").value = "";
+  message.textContent = "";
+});
+</script>
 </body>
 </html>
