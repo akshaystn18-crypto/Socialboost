@@ -234,6 +234,20 @@ footer { text-align:center; color:#8993ad; font-size:12px; margin-top:30px; line
   <section class="content-view" id="contentView" aria-live="polite">
     <h2 id="viewTitle">Feature</h2>
     <p id="viewDescription"></p>
+    
+<div id="profileForm" style="display:none;margin-top:20px;">
+  <label for="profileUrl">Your Instagram Profile Link</label>
+  <input
+    id="profileUrl"
+    type="url"
+    placeholder="https://www.instagram.com/yourusername/"
+  >
+  <button type="button" id="submitProfile" style="margin-top:14px;">
+    Submit Profile
+  </button>
+  <p id="profileMessage" role="status"></p>
+</div>
+
     <p><strong>Coming in the next development step.</strong> This menu is ready; its database workflow will be connected before it is used.</p>
     <button class="back" type="button" id="backButton">← Back to Dashboard</button>
   </section>
